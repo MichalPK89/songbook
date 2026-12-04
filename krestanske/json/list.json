@@ -154,6 +154,17 @@
     "video": "https://www.youtube.com/watch?v=pIJmPuOGLV8"
   },
 
+   "maria_matka": {
+    "title": "Mária matka",
+    "performer": "Kapucíni",
+    "music": "Ondrej Lazar Tkáč",
+    "lyrics": "Ondrej Lazar Tkáč",
+    "genre": "folk",
+    "usage": ["záver"],
+    "topic": ["mariánska"],
+    "video": "https://www.youtube.com/watch?v=6v4l0PDpkhw"
+  },
+
   
    "milosrdni": {
     "title": "Milosrdní (Hymna SDM 2016)",
@@ -188,6 +199,17 @@
     "video": ""
   },
 
+  "my_vsetci_ako_sme_tu": {
+    "title": "My všetci ako sme tu",
+    "performer": "Káčko",
+    "music": "Marina Mesárošová",
+    "lyrics": "Marina Mesárošová",
+    "genre": "folk",
+    "usage": ["obetovanie"],
+    "topic": [""],
+    "video": ""
+  },
+
    "navzdy": {
     "title": "Navždy",
     "performer": "Káčko",
@@ -197,6 +219,17 @@
     "usage": ["svadba"],
     "topic": ["láska"],
     "video": ""
+  },
+
+  "necha_sa_stane": {
+    "title": "Nech sa stane",
+    "performer": "Križiaci",
+    "music": "Mária Fedoráková",
+    "lyrics": "Mária Fedoráková",
+    "genre": "pop",
+    "usage": ["záver"],
+    "topic": ["mariánska"],
+    "video": "https://www.youtube.com/watch?v=OvowM9Ke-2w"
   },
 
   "nespokojne_srdce": {
@@ -230,6 +263,17 @@
     "usage": ["prijímanie"],
     "topic": ["pastier"],
     "video": ""
+  },
+
+   "po_tebe_tuzim_viac": {
+    "title": "Po Tebe túžim viac",
+    "performer": "Timothy",
+    "music": "Marián Lipovský",
+    "lyrics": "Marián Lipovský",
+    "genre": "pop rock",
+    "usage": ["prijímanie","záver"],
+    "topic": ["túžba"],
+    "video": "https://www.youtube.com/watch?v=D9T9XYFypds"
   },
 
   "privitajme_pana": {
@@ -318,6 +362,17 @@
     "usage": ["úvod"],
     "topic": ["Pán"],
     "video": "https://www.youtube.com/watch?v=g63SsUpzb1c"
+  },
+
+   "ty_si_vzduch_co_dycham": {
+    "title": "Ty si vzduch čo dýcham",
+    "performer": "Every day",
+    "music": "Marie Barnett",
+    "lyrics": "Marie Barnett",
+    "genre": "pop-rock",
+    "usage": ["prijímanie"],
+    "topic": ["Pán"],
+    "video": "https://www.youtube.com/watch?v=MiIBW7vx59Q"
   },
 
    "vdaka_kapucini": {
