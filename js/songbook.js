@@ -246,6 +246,16 @@ function renderSettings() {
 
 
 
+//render more
+
+function renderMore() {
+
+    document.getElementById("more").innerHTML = `
+        <p>"Hello"</p>`
+}
+
+
+
 //function More
 
 function More() {
