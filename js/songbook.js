@@ -18,11 +18,12 @@ async function initSongPage() {
    
     let author = "";
 	if (songName.music === songName.lyrics){
-		author = `<div id="author">hudba & text: ${songName.music}</div>`
+		author = `<div id="author">hudba & text: ${songName.music} &nbsp <button onclick="More()">...</button></div>`
 	}
 	else
 	{author = `<div id="author">hudba: ${songName.music}</div>
-		<div id="author">text: ${songName.lyrics}</div>`}
+		<div id="author">text: ${songName.lyrics} &nbsp <button onclick="More()">...</button></div>`}
+	 
 	
 
 	document.getElementById("info").innerHTML = `
@@ -173,7 +174,7 @@ function renderLine(row) {
     return `
     <div class="line">
         <div class="chords">${row.chords || "&nbsp;"}</div>
-        <div class="lyrics">${row.text || "&nbsp;"} &nbsp <button onclick="More()">...</button></div>
+        <div class="lyrics">${row.text || "&nbsp;"}</div>
 		
     </div>`
 }
