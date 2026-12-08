@@ -18,11 +18,11 @@ async function initSongPage() {
    
     let author = "";
 	if (songName.music === songName.lyrics){
-		author = `<div id="author">hudba & text: ${songName.music} &nbsp <button onclick="More()">...</button></div>`
+		author = `<div id="author">hudba & text: ${songName.music}`
 	}
 	else
 	{author = `<div id="author">hudba: ${songName.music}</div>
-		<div id="author">text: ${songName.lyrics} &nbsp <button onclick="More()">...</button></div>`}
+		<div id="author">text: ${songName.lyrics}`}
 	 
 	let more = "" 
 	more = `
@@ -32,7 +32,7 @@ async function initSongPage() {
 		</p></div>`
 
 	document.getElementById("info").innerHTML = `
-        <div id="title">${songName.title}</div> ` + '<div id="information">' + author + more + '</div>';
+        <div id="title">${songName.title} <button onclick="More()">...</button></div> ` + '<div id="information">' + author + more + '</div>';
        
     
 	const songFile = folder + songId + ".txt"
