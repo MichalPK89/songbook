@@ -22,10 +22,10 @@ async function initSongPage() {
 	}
 	else
 	{author = `<div id="author">hudba: ${songName.music}</div>
-		<div id="author">text: ${songName.lyrics}</div>`}
+		<div id="author">text: ${songName.lyrics} &nbsp <button onclick="More()">...</button></div>`}
 	 
 	let more = "" 
-	more = `<button onclick="More()">...</button> &nbsp
+	more = `
         <div id="more"><p>využitie: ${songName.usage}
 		<br>
 		<a href=${songName.video} target="_blank">video</a>
