@@ -32,7 +32,7 @@ async function initSongPage() {
 		</p></div>`
 
 	document.getElementById("info").innerHTML = `
-        <div id="title">${songName.title} <button onclick="More()">...</button></div> ` + author + more;
+        <div id="title">${songName.title} <button onclick="Info()">...</button></div> ` + author + more;
        
     
 	const songFile = folder + songId + ".txt"
@@ -252,8 +252,8 @@ function renderSettings() {
 
 //function More
 
-function More() {
-  var x = document.getElementById("more");
+function Info() {
+  var x = document.getElementById("info");
   if (x.style.display === "none") {
     x.style.display = "block";
   } else {
