@@ -32,7 +32,7 @@ async function initSongPage() {
 		</p></div>`
 
 	document.getElementById("info").innerHTML = `
-        <div id="title">${songName.title}</div> ` /*+ author + more*/ ;
+        <div id="title">${songName.title}</div> ` + author /* more*/ ;
        
     
 	const songFile = folder + songId + ".txt"
