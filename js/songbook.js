@@ -22,12 +22,17 @@ async function initSongPage() {
 	}
 	else
 	{author = `<div id="author">hudba: ${songName.music}</div>
-		<div id="author">text: ${songName.lyrics} &nbsp <button onclick="More()">...</button></div>`}
+		<div id="author">text: ${songName.lyrics}</div>`}
 	 
-	
+	let more = "" 
+	more = `<button onclick="More()">...</button> &nbsp
+        <div id="more"><p>využitie: ${songName.usage}
+		<br>
+		video: ${songName.video}
+		</p></div>`
 
 	document.getElementById("info").innerHTML = `
-        <div id="title">${songName.title}</div> ` + author;
+        <div id="title">${songName.title}</div> ` + author' + 'more' ;
        
     
 	const songFile = folder + songId + ".txt"
@@ -38,7 +43,6 @@ async function initSongPage() {
 	song = lyrics;
 
     drawSong();
-	renderMore();
 }
 
 // Draw song based on format
@@ -244,23 +248,6 @@ function renderSettings() {
         </p>
     `
 }
-
-
-
-//render more
-
-function renderMore() {
-	const params = new URLSearchParams(location.search);
-	const songId = params.get("id");
-	const songName = songs[songId];
-	document.getElementById("more").style.display === "none";
-    document.getElementById("more").innerHTML = `
-        <p>využitie: ${songName.usage}
-		<br>
-		video: ${songName.video}
-		</p>`
-}
-
 
 
 //function More
