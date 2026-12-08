@@ -2,7 +2,8 @@ fetch(index)
     .then(response => response.json())
     .then(songs => {
 		
-		document.getElementById("list").innerHTML = createSongList(columnNames, columns, songs);
+		//document.getElementById("list").innerHTML = 
+		createSongList(columnNames, columns, songs);
        
     });
 
