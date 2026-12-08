@@ -259,13 +259,6 @@ function renderMore() {
 //function More
 
 function More() {
-
-    document.getElementById("more").innerHTML = `
-		<p>"Hello"</p>
-		`
-}
-
-function More() {
   var x = document.getElementById("more");
   if (x.style.display === "none") {
     x.style.display = "block";
