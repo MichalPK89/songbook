@@ -250,7 +250,10 @@ function renderSettings() {
 //render more
 
 function renderMore() {
-document.getElementById("more").style.display === "none";
+	const params = new URLSearchParams(location.search);
+	const songId = params.get("id");
+	const songName = songs[songId];
+	document.getElementById("more").style.display === "none";
     document.getElementById("more").innerHTML = `
         <p>využitie: ${songName.usage}
 		<br>
