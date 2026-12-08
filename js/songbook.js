@@ -28,7 +28,7 @@ async function initSongPage() {
 	more = `<button onclick="More()">...</button> &nbsp
         <div id="more"><p>využitie: ${songName.usage}
 		<br>
-		<a href=${songName.video}>video</a>
+		<a href=${songName.video} target="_blank">video</a>
 		</p></div>`
 
 	document.getElementById("info").innerHTML = `
