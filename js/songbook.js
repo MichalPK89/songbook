@@ -173,7 +173,8 @@ function renderLine(row) {
     return `
     <div class="line">
         <div class="chords">${row.chords || "&nbsp;"}</div>
-        <div class="lyrics">${row.text || "&nbsp;"}</div>
+        <div class="lyrics">${row.text || "&nbsp;"} <button onclick="More'">...</button></div>
+		
     </div>`
 }
 
@@ -237,7 +238,7 @@ function renderSettings() {
             <button onclick="copySong()">Copy</button>
 			&nbsp
 			<button onclick="window.location='index.html'">späť</button>
-			<button onclick="More'">...</button>
+			
         </p>
     `
 }
