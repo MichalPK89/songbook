@@ -251,7 +251,10 @@ function renderSettings() {
 function renderMore() {
 document.getElementById("more").style.display === "none";
     document.getElementById("more").innerHTML = `
-        <p>"Hello"</p>`
+        <p>využitie: ${songName.usage}
+		<br>
+		video: ${songName.video}
+		</p>`
 }
 
 
