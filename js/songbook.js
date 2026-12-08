@@ -249,7 +249,7 @@ function renderSettings() {
 //render more
 
 function renderMore() {
-
+document.getElementById("more").style.display === "none"
     document.getElementById("more").innerHTML = `
         <p>"Hello"</p>`
 }
