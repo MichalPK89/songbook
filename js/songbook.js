@@ -243,6 +243,27 @@ function renderSettings() {
 
 
 
+//render more
+
+function renderMore() {
+
+    document.getElementById("more").innerHTML = `
+        <p>
+		<button onclick="More">more</button>
+		<div id="info"></div>
+		</p>`
+}
+
+function More() {
+  var x = document.getElementById("more");
+  if (x.style.display === "none") {
+    x.style.display = "block";
+  } else {
+    x.style.display = "none";
+  }
+}
+
+
 // Copy Song
 
 function copySong(song) {
