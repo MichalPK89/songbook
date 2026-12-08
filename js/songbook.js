@@ -237,6 +237,7 @@ function renderSettings() {
             <button onclick="copySong()">Copy</button>
 			&nbsp
 			<button onclick="window.location='index.html'">späť</button>
+			<button onclick="More'">...</button>
         </p>
     `
 }
@@ -245,17 +246,15 @@ function renderSettings() {
 
 //render more
 
-function renderMore() {
+function More() {
 
     document.getElementById("more").innerHTML = `
-        <p>
-		<button onclick="More">more</button>
 		<div id="info"></div>
-		</p>`
+		`
 }
 
 function More() {
-  var x = document.getElementById("more");
+  var x = document.getElementById("info");
   if (x.style.display === "none") {
     x.style.display = "block";
   } else {
