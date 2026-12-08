@@ -246,17 +246,17 @@ function renderSettings() {
 
 
 
-//render more
+//function More
 
 function More() {
 
     document.getElementById("more").innerHTML = `
-		<div id="info"></div>
+		<p>"Hello"</p>
 		`
 }
 
 function More() {
-  var x = document.getElementById("info");
+  var x = document.getElementById("more");
   if (x.style.display === "none") {
     x.style.display = "block";
   } else {
