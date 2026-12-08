@@ -38,6 +38,7 @@ async function initSongPage() {
 	song = lyrics;
 
     drawSong();
+	renderMore();
 }
 
 // Draw song based on format
