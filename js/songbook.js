@@ -173,7 +173,7 @@ function renderLine(row) {
     return `
     <div class="line">
         <div class="chords">${row.chords || "&nbsp;"}</div>
-        <div class="lyrics">${row.text || "&nbsp;"} <button onclick="More'">...</button></div>
+        <div class="lyrics">${row.text || "&nbsp;"} &nbsp <button onclick="More()">...</button></div>
 		
     </div>`
 }
