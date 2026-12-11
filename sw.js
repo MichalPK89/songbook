@@ -1,54 +1,27 @@
-/* 1. INSTALL */
-self.addEventListener("install", event => {
 
-    console.log("SW: install");
-
-    self.skipWaiting(); // okamžitá aktivácia
-
-});
-
-/* 2. ACTIVATE */
-self.addEventListener("activate", event => {
-
-    console.log("SW: activate");
-
-    event.waitUntil(
-        clients.claim() // okamžite preberie kontrolu nad stránkami
-    );
-
-});
-
-
-/* 3. FETCH (tvoja logika, zachovaná) */
 self.addEventListener("fetch", event => {
 
     console.log("FETCH:", event.request.url);
 
-    console.log(
-    "MODE:",
-    event.request.mode,
-    "URL:",
-    event.request.url
-    );
-    
     const url = new URL(event.request.url);
 
-
-
-    // INDEX PAGE - network first, cache fallback
-    // Applies only to individual songbook index pages.
-    const pageMatch = url.pathname.match(
-        /\/songbook\/([^/]+)\/(?:index\.html)?$/
+    // Identify a songbook index page:
+    // /songbook/moderne/
+    // /songbook/moderne/index.html
+    const indexMatch = url.pathname.match(
+        /^\/songbook\/([^/]+)\/(?:index\.html)?$/
     );
 
-    if (pageMatch) {
+    // INDEX PAGE - NETWORK FIRST
+    if (indexMatch) {
 
-        const book = pageMatch[1];
+        const book = indexMatch[1];
         const cacheName = `songbook-${book}-v1`;
+
         const cacheKey = new URL(
             `${book}/index.html`,
             self.registration.scope
-        );
+        ).href;
 
         event.respondWith((async () => {
 
@@ -56,24 +29,25 @@ self.addEventListener("fetch", event => {
 
             try {
 
-                const response = await fetch(event.request);
+                // Avoid using the browser's HTTP cache
+                const response = await fetch(
+                    new Request(event.request, { cache: "no-store" })
+                );
 
                 if (response.ok) {
-                    console.log("INDEX PAGE FROM NETWORK");
                     await cache.put(cacheKey, response.clone());
+                    console.log("INDEX FROM NETWORK - CACHE UPDATED");
                 }
 
                 return response;
 
             } catch (error) {
 
-                console.log("INDEX PAGE NETWORK FAILED - USING CACHE");
+                console.log("INDEX OFFLINE - USING CACHE");
 
                 const cached = await cache.match(cacheKey);
 
-                if (cached) {
-                    return cached;
-                }
+                if (cached) return cached;
 
                 throw error;
             }
@@ -84,55 +58,36 @@ self.addEventListener("fetch", event => {
     }
 
 
-    // LIST JSON - network first, but only when requested by index page
+    // SONG LIST JSON - NETWORK FIRST
     const listMatch = url.pathname.match(
-        /\/songbook\/([^/]+)\/json\/list\.json$/
+        /^\/songbook\/([^/]+)\/json\/list\.json$/
     );
 
     if (listMatch) {
 
         const book = listMatch[1];
+        const cacheName = `songbook-${book}-v1`;
 
         event.respondWith((async () => {
 
-            // Identify the page that requested the JSON
-            const client = event.clientId
-                ? await self.clients.get(event.clientId)
-                : null;
-
-            const clientPath = client
-                ? new URL(client.url).pathname
-                : "";
-
-            const isIndexPage =
-                clientPath.endsWith(`/${book}/`) ||
-                clientPath.endsWith(`/${book}/index.html`);
-
-            // Other pages retain the original cache-first behavior
-            if (!isIndexPage) {
-                const cached = await caches.match(event.request);
-
-                if (cached) return cached;
-
-                return fetch(event.request);
-            }
-
-            const cache = await caches.open(`songbook-${book}-v1`);
+            const cache = await caches.open(cacheName);
 
             try {
 
-                const response = await fetch(event.request);
+                const response = await fetch(
+                    new Request(event.request, { cache: "no-store" })
+                );
 
                 if (response.ok) {
-                    console.log("SONG LIST FROM NETWORK");
                     await cache.put(event.request, response.clone());
+                    console.log("LIST JSON FROM NETWORK - CACHE UPDATED");
                 }
 
                 return response;
 
             } catch (error) {
 
-                console.log("SONG LIST NETWORK FAILED - USING CACHE");
+                console.log("LIST JSON OFFLINE - USING CACHE");
 
                 const cached = await cache.match(event.request);
 
@@ -147,8 +102,7 @@ self.addEventListener("fetch", event => {
     }
 
 
-    
-    // navigácia na songs.html?id=...
+    // SONGS.HTML?ID=... - EXISTING CACHE-FIRST BEHAVIOR
     if (url.pathname.endsWith("/songs.html")) {
 
         event.respondWith(
@@ -170,76 +124,21 @@ self.addEventListener("fetch", event => {
     }
 
 
-    // ostatné súbory
+    // ALL OTHER FILES - EXISTING CACHE-FIRST BEHAVIOR
     event.respondWith(
 
         caches.match(event.request)
 
-        .then(response => {
+            .then(response => {
 
-            if (response) {
-                return response;
-            }
+                if (response) {
+                    return response;
+                }
 
-            return fetch(event.request);
+                return fetch(event.request);
 
-        })
+            })
 
     );
-
-});
-
-self.addEventListener("message", async event => {
-
-    if (!event.data || event.data.type !== "DOWNLOAD_OFFLINE")
-        return;
-
-    const book = event.data.book;
-
-    try {
-
-        console.log("Downloading:", book);
-
-        const response = await fetch(`${book}/json/list.json`);
-        const songs = await response.json();
-
-        let files = [
-            `${book}/index.html`,
-            `${book}/songs.html`,
-            `${book}/json/list.json`,
-            "css/style.css",
-            "css/index.css",
-            "js/index.js",
-            "js/songbook.js",
-            "spevniky.html"
-        ];
-
-        for (const song in songs) {
-            files.push(`${book}/songs/${song}.txt`);
-        }
-
-        console.log(files);
-
-        const cache = await caches.open(`songbook-${book}-v1`);
-
-        await cache.addAll(files);
-
-        console.log("Offline cache saved.");
-
-        const clientsList = await self.clients.matchAll();
-
-        for (const client of clientsList) {
-        client.postMessage({
-            type: "DOWNLOAD_FINISHED",
-            book: book
-        });
-}
-
-    }
-    catch (err) {
-
-        console.error("DOWNLOAD ERROR:", err);
-
-    }
 
 });
