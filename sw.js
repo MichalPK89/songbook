@@ -1,108 +1,84 @@
+/* 1. INSTALL */
+self.addEventListener("install", event => {
 
+    console.log("SW: install");
+
+    self.skipWaiting(); // okamžitá aktivácia
+
+});
+
+/* 2. ACTIVATE */
+self.addEventListener("activate", event => {
+
+    console.log("SW: activate");
+
+    event.waitUntil(
+        clients.claim() // okamžite preberie kontrolu nad stránkami
+    );
+
+});
+
+
+/* 3. FETCH (tvoja logika, zachovaná) */
 self.addEventListener("fetch", event => {
 
     console.log("FETCH:", event.request.url);
 
+    console.log(
+    "MODE:",
+    event.request.mode,
+    "URL:",
+    event.request.url
+    );
+    
     const url = new URL(event.request.url);
+/*
+ // INDEX.HTML - network first, cache fallback
+    if (url.pathname.endsWith("/index.html")) {
 
-    // Identify a songbook index page:
-    // /songbook/moderne/
-    // /songbook/moderne/index.html
-    const indexMatch = url.pathname.match(
-        /^\/songbook\/([^/]+)\/(?:index\.html)?$/
-    );
+        event.respondWith(
+            fetch(event.request)
+                .then(async response => {
 
-    // INDEX PAGE - NETWORK FIRST
-    if (indexMatch) {
+                    if (response.ok) {
 
-        const book = indexMatch[1];
-        const cacheName = `songbook-${book}-v1`;
+                        console.log("INDEX FROM NETWORK");
 
-        const cacheKey = new URL(
-            `${book}/index.html`,
-            self.registration.scope
-        ).href;
+                        // Update the cached index.html
+                        const book = url.pathname.includes("/moderne/")
+                            ? "moderne"
+                            : "krestanske";
 
-        event.respondWith((async () => {
+                        const cache = await caches.open(`songbook-${book}-v1`);
 
-            const cache = await caches.open(cacheName);
+                        await cache.put(event.request, response.clone());
+                    }
 
-            try {
+                    return response;
 
-                // Avoid using the browser's HTTP cache
-                const response = await fetch(
-                    new Request(event.request, { cache: "no-store" })
-                );
+                })
+                .catch(async error => {
 
-                if (response.ok) {
-                    await cache.put(cacheKey, response.clone());
-                    console.log("INDEX FROM NETWORK - CACHE UPDATED");
-                }
+                    console.log("INDEX NETWORK FAILED - USING CACHE");
 
-                return response;
+                    const response = await caches.match(event.request);
 
-            } catch (error) {
+                    if (response) {
+                        return response;
+                    }
 
-                console.log("INDEX OFFLINE - USING CACHE");
+                    throw error;
 
-                const cached = await cache.match(cacheKey);
-
-                if (cached) return cached;
-
-                throw error;
-            }
-
-        })());
+                })
+        );
 
         return;
     }
 
+*/
 
-    // SONG LIST JSON - NETWORK FIRST
-    const listMatch = url.pathname.match(
-        /^\/songbook\/([^/]+)\/json\/list\.json$/
-    );
-
-    if (listMatch) {
-
-        const book = listMatch[1];
-        const cacheName = `songbook-${book}-v1`;
-
-        event.respondWith((async () => {
-
-            const cache = await caches.open(cacheName);
-
-            try {
-
-                const response = await fetch(
-                    new Request(event.request, { cache: "no-store" })
-                );
-
-                if (response.ok) {
-                    await cache.put(event.request, response.clone());
-                    console.log("LIST JSON FROM NETWORK - CACHE UPDATED");
-                }
-
-                return response;
-
-            } catch (error) {
-
-                console.log("LIST JSON OFFLINE - USING CACHE");
-
-                const cached = await cache.match(event.request);
-
-                if (cached) return cached;
-
-                throw error;
-            }
-
-        })());
-
-        return;
-    }
-
-
-    // SONGS.HTML?ID=... - EXISTING CACHE-FIRST BEHAVIOR
+    
+    // navigácia na songs.html?id=...
     if (url.pathname.endsWith("/songs.html")) {
 
         event.respondWith(
@@ -124,21 +100,76 @@ self.addEventListener("fetch", event => {
     }
 
 
-    // ALL OTHER FILES - EXISTING CACHE-FIRST BEHAVIOR
+    // ostatné súbory
     event.respondWith(
 
         caches.match(event.request)
 
-            .then(response => {
+        .then(response => {
 
-                if (response) {
-                    return response;
-                }
+            if (response) {
+                return response;
+            }
 
-                return fetch(event.request);
+            return fetch(event.request);
 
-            })
+        })
 
     );
+
+});
+
+self.addEventListener("message", async event => {
+
+    if (!event.data || event.data.type !== "DOWNLOAD_OFFLINE")
+        return;
+
+    const book = event.data.book;
+
+    try {
+
+        console.log("Downloading:", book);
+
+        const response = await fetch(`${book}/json/list.json`);
+        const songs = await response.json();
+
+        let files = [
+            `${book}/index.html`,
+            `${book}/songs.html`,
+            `${book}/json/list.json`,
+            "css/style.css",
+            "css/index.css",
+            "js/index.js",
+            "js/songbook.js",
+            "spevniky.html"
+        ];
+
+        for (const song in songs) {
+            files.push(`${book}/songs/${song}.txt`);
+        }
+
+        console.log(files);
+
+        const cache = await caches.open(`songbook-${book}-v1`);
+
+        await cache.addAll(files);
+
+        console.log("Offline cache saved.");
+
+        const clientsList = await self.clients.matchAll();
+
+        for (const client of clientsList) {
+        client.postMessage({
+            type: "DOWNLOAD_FINISHED",
+            book: book
+        });
+}
+
+    }
+    catch (err) {
+
+        console.error("DOWNLOAD ERROR:", err);
+
+    }
 
 });
