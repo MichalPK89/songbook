@@ -32,50 +32,120 @@ self.addEventListener("fetch", event => {
     );
     
     const url = new URL(event.request.url);
-/*
- // INDEX.HTML - network first, cache fallback
-    if (url.pathname.endsWith("/index.html")) {
 
-        event.respondWith(
-            fetch(event.request)
-                .then(async response => {
 
-                    if (response.ok) {
 
-                        console.log("INDEX FROM NETWORK");
+    // INDEX PAGE - network first, cache fallback
+    // Applies only to individual songbook index pages.
+    const pageMatch = url.pathname.match(
+        /\/songbook\/([^/]+)\/(?:index\.html)?$/
+    );
 
-                        // Update the cached index.html
-                        const book = url.pathname.includes("/moderne/")
-                            ? "moderne"
-                            : "krestanske";
+    if (pageMatch) {
 
-                        const cache = await caches.open(`songbook-${book}-v1`);
-
-                        await cache.put(event.request, response.clone());
-                    }
-
-                    return response;
-
-                })
-                .catch(async error => {
-
-                    console.log("INDEX NETWORK FAILED - USING CACHE");
-
-                    const response = await caches.match(event.request);
-
-                    if (response) {
-                        return response;
-                    }
-
-                    throw error;
-
-                })
+        const book = pageMatch[1];
+        const cacheName = `songbook-${book}-v1`;
+        const cacheKey = new URL(
+            `${book}/index.html`,
+            self.registration.scope
         );
+
+        event.respondWith((async () => {
+
+            const cache = await caches.open(cacheName);
+
+            try {
+
+                const response = await fetch(event.request);
+
+                if (response.ok) {
+                    console.log("INDEX PAGE FROM NETWORK");
+                    await cache.put(cacheKey, response.clone());
+                }
+
+                return response;
+
+            } catch (error) {
+
+                console.log("INDEX PAGE NETWORK FAILED - USING CACHE");
+
+                const cached = await cache.match(cacheKey);
+
+                if (cached) {
+                    return cached;
+                }
+
+                throw error;
+            }
+
+        })());
 
         return;
     }
 
-*/
+
+    // LIST JSON - network first, but only when requested by index page
+    const listMatch = url.pathname.match(
+        /\/songbook\/([^/]+)\/json\/list\.json$/
+    );
+
+    if (listMatch) {
+
+        const book = listMatch[1];
+
+        event.respondWith((async () => {
+
+            // Identify the page that requested the JSON
+            const client = event.clientId
+                ? await self.clients.get(event.clientId)
+                : null;
+
+            const clientPath = client
+                ? new URL(client.url).pathname
+                : "";
+
+            const isIndexPage =
+                clientPath.endsWith(`/${book}/`) ||
+                clientPath.endsWith(`/${book}/index.html`);
+
+            // Other pages retain the original cache-first behavior
+            if (!isIndexPage) {
+                const cached = await caches.match(event.request);
+
+                if (cached) return cached;
+
+                return fetch(event.request);
+            }
+
+            const cache = await caches.open(`songbook-${book}-v1`);
+
+            try {
+
+                const response = await fetch(event.request);
+
+                if (response.ok) {
+                    console.log("SONG LIST FROM NETWORK");
+                    await cache.put(event.request, response.clone());
+                }
+
+                return response;
+
+            } catch (error) {
+
+                console.log("SONG LIST NETWORK FAILED - USING CACHE");
+
+                const cached = await cache.match(event.request);
+
+                if (cached) return cached;
+
+                throw error;
+            }
+
+        })());
+
+        return;
+    }
+
 
     
     // navigácia na songs.html?id=...
