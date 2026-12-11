@@ -1,0 +1,1 @@
+1. tlačidlo download offline na index stránke spevníka nereaguje - problém bol v chýbajúcom txt súbore k piesni v zozname.
