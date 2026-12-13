@@ -104,11 +104,14 @@ self.addEventListener("message", event => {
             const response = await fetch(listUrl, {
                 cache: "no-store"
             });
-
+            
             if (!response.ok) {
                 throw new Error("Cannot download list.json: " + response.status);
             }
-
+            
+            // Clone response BEFORE reading its JSON
+            const listResponse = response.clone();
+            
             const songs = await response.json();
 
             const files = [
@@ -134,7 +137,7 @@ self.addEventListener("message", event => {
                 const fileUrl = new URL(file, base);
 
                 const fileResponse = file === `${book}/json/list.json`
-                    ? response.clone()
+                    ? response
                     : await fetch(fileUrl, { cache: "no-store" });
 
                 if (!fileResponse.ok) {
