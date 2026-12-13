@@ -35,13 +35,12 @@ navigator.serviceWorker.register("/songbook/sw.js")
 navigator.serviceWorker.addEventListener("message", event => {
 
     if (event.data.type === "DOWNLOAD_FINISHED") {
-
         alert(`Offline verzia "${event.data.book}" bola úspešne uložená.`);
     }
-     if (event.data.type === "DOWNLOAD_FAILED") {
+
+    if (event.data.type === "DOWNLOAD_FAILED") {
         alert(`Chyba pri ukladaní: ${event.data.message}`);
     }
-
 
 });
 
@@ -87,6 +86,7 @@ async function downloadOffline(book) {
         alert(err.message);
 
     }
+
 }
 
 function createSongList(paramsH, paramsD, index) {
