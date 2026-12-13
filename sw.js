@@ -95,24 +95,22 @@ self.addEventListener("message", event => {
 
             const base = self.registration.scope;
 
-            // Download the latest song list
+            // Download song list
             const listUrl = new URL(
                 `${book}/json/list.json`,
                 base
             );
 
-            const response = await fetch(listUrl, {
+            const listResponse = await fetch(listUrl, {
                 cache: "no-store"
             });
-            
-            if (!response.ok) {
-                throw new Error("Cannot download list.json: " + response.status);
+
+            if (!listResponse.ok) {
+                throw new Error("Cannot download list.json");
             }
-            
-            // Clone response BEFORE reading its JSON
-            const listResponse = response.clone();
-            
-            const songs = await response.json();
+
+            // Read JSON from a clone, preserving the original response
+            const songs = await listResponse.clone().json();
 
             const files = [
                 `${book}/index.html`,
@@ -129,38 +127,45 @@ self.addEventListener("message", event => {
                 files.push(`${book}/songs/${song}.txt`);
             }
 
-            // Fetch all files before updating the cache
+            // Download all files first
             const downloaded = [];
 
             for (const file of files) {
 
                 const fileUrl = new URL(file, base);
 
-                const fileResponse = file === `${book}/json/list.json`
-                    ? response
-                    : await fetch(fileUrl, { cache: "no-store" });
+                let response;
 
-                if (!fileResponse.ok) {
+                if (file === `${book}/json/list.json`) {
+                    response = listResponse;
+                } else {
+                    response = await fetch(fileUrl, {
+                        cache: "no-store"
+                    });
+                }
+
+                if (!response.ok) {
                     throw new Error(
-                        `Failed to download ${file}: ${fileResponse.status}`
+                        `Download failed: ${file} (${response.status})`
                     );
                 }
 
                 downloaded.push({
                     url: fileUrl.href,
-                    response: fileResponse
+                    response: response
                 });
 
                 console.log("Downloaded:", file);
             }
 
-            // Update existing cache only after all downloads succeed
+            // Save downloaded files
             const cache = await caches.open(
                 `songbook-${book}-v1`
             );
 
             for (const file of downloaded) {
                 await cache.put(file.url, file.response);
+                console.log("Cached:", file.url);
             }
 
             console.log("Offline cache saved:", book);
