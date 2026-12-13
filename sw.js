@@ -88,10 +88,10 @@ self.addEventListener("message", event => {
         try {
 
             console.log("Downloading:", book);
-
+            /*
             if (!["moderne", "krestanske"].includes(book)) {
                 throw new Error("Unknown songbook: " + book);
-            }
+            }*/
 
             const base = self.registration.scope;
 
