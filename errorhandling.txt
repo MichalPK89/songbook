@@ -1,1 +1,1 @@
-1. tlačidlo download offline na index stránke spevníka nereaguje - problém bol v chýbajúcom txt súbore k piesni v zozname. Upravil som kód aby chýbajúce piesne ignoroval, ale vytvoril log.
+1. tlačidlo download offline na index stránke spevníka nereaguje - problém je v chýbajúcom súbore, väčšinou piesňovom .txt súbore.
