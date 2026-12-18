@@ -169,6 +169,7 @@ self.addEventListener("message", async event => {
     catch (err) {
 
         console.error("DOWNLOAD ERROR:", err);
+        console.log("DOWNLOAD ERROR:", err)
 
     }
 
