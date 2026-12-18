@@ -72,6 +72,30 @@ async function downloadOffline(book) {
 }
 
 
+async function refreshSongList(book) {
+
+    try {
+
+        const reg = await navigator.serviceWorker.ready;
+
+        reg.active.postMessage({
+            type: "REFRESH_LIST",
+            book: book
+        });
+
+        console.log("Refresh requested:", book);
+
+    }
+    catch (error) {
+
+        alert("Refresh failed: " + error.message);
+
+    }
+
+}
+
+
+
 function createSongList(paramsH, paramsD, index) {
   /*let list = "";*/
   var x = document.createElement("TABLE");
