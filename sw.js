@@ -115,8 +115,7 @@ self.addEventListener("message", async event => {
     try {
 
         await cache.add(file);
-        console.log("Cached:", file);
-
+        
     } catch (error) {
 
         console.warn("File skipped:", file, error);
