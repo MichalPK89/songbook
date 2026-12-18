@@ -131,3 +131,64 @@ self.addEventListener("message", async event => {
     }
 
 });
+
+
+//Load fresh data and overwrite cache
+self.addEventListener("message", event => {
+
+    if (!event.data || event.data.type !== "REFRESH_LIST")
+        return;
+
+    const book = event.data.book;
+
+    event.waitUntil((async () => {
+
+        try {
+
+            console.log("Refreshing song list:", book);
+
+            const listUrl = new URL(
+                `${book}/json/list.json`,
+                self.registration.scope
+            );
+
+            // Download directly from the server
+            const response = await fetch(listUrl, {
+                cache: "no-store"
+            });
+
+            if (!response.ok) {
+                throw new Error("Cannot download list.json");
+            }
+
+            // Open existing cache
+            const cache = await caches.open(
+                `songbook-${book}-v1`
+            );
+
+            // Overwrite old list.json
+            await cache.put(listUrl.href, response);
+
+            console.log("Song list successfully updated.");
+
+            event.source.postMessage({
+                type: "REFRESH_LIST_FINISHED",
+                book: book
+            });
+
+        }
+        catch (error) {
+
+            console.error("REFRESH ERROR:", error);
+
+            event.source.postMessage({
+                type: "REFRESH_LIST_FAILED",
+                message: error.message
+            });
+
+        }
+
+    })());
+
+});
+
