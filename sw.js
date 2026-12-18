@@ -110,7 +110,22 @@ self.addEventListener("message", async event => {
 
         const cache = await caches.open(`songbook-${book}-v1`);
 
-        await cache.addAll(files);
+        for (const file of files) {
+
+    try {
+
+        await cache.add(file);
+        console.log("Cached:", file);
+
+    } catch (error) {
+
+        console.warn("File skipped:", file, error);
+
+    }
+
+}
+
+console.log("Offline cache saved.");
 
         console.log("Offline cache saved.");
 
