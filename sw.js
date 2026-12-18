@@ -169,7 +169,7 @@ self.addEventListener("message", event => {
             // Overwrite old list.json
             await cache.put(listUrl.href, response);
 
-            console.log("Song list successfully updated.");
+            console.log("Zoznam piesní bol aktualizovaný");
 
             event.source.postMessage({
                 type: "REFRESH_LIST_FINISHED",
