@@ -40,6 +40,23 @@ navigator.serviceWorker.addEventListener("message", event => {
 
     }
 
+	
+if (event.data.type === "REFRESH_LIST_FINISHED") {
+
+    alert("Song list updated!");
+
+    // Reload index page
+    location.reload();
+
+}
+
+if (event.data.type === "REFRESH_LIST_FAILED") {
+
+    alert("Refresh failed: " + event.data.message);
+
+}
+	
+
 });
 
 navigator.serviceWorker.ready.then(reg => {
