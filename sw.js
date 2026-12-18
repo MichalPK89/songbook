@@ -101,11 +101,9 @@ self.addEventListener("message", async event => {
         ];
 
         for (const song in songs) {
-            try {
+            
             files.push(`${book}/songs/${song}.txt`);
-            } catch(error) {
-                console.log(error)
-            }
+            
         }
 
         console.log(files);
