@@ -57,7 +57,7 @@
   
   "hostina_lasky": {
     "title": "Hostina lásky (Vykúpenie)",
-    "performer": "Kapucíni & Stanley ",
+    "performer": "Kapucíni & Stanley",
     "music": "Ondrej Lazar Tkáč",
     "lyrics": "Ondrej Lazar Tkáč",
     "genre": "",
@@ -68,7 +68,7 @@
 
     "chuti_mi_zivot": {
     "title": "Chutí mi život (Žiť sa má)",
-    "performer": "Kapucíni & Stanley ",
+    "performer": "Kapucíni & Stanley",
     "music": "Felix Ján Tkáč",
     "lyrics": "Daniel Hevier",
     "genre": "",
@@ -395,6 +395,17 @@
     "usage": ["prijímanie","záver"],
     "topic": ["odpustenie","láska"],
     "video": "https://www.youtube.com/watch?v=eb4Ddtxyp0E"
+  },
+
+   "vecernica": {
+    "title": "Večernica",
+    "performer": "Kapucíni & Stanley",
+    "music": "Kapucíni & Stanley",
+    "lyrics": "Kapucíni & Stanley",
+    "genre": "folk",
+    "usage": ["mimo omše"],
+    "topic": [""],
+    "video": "https://www.youtube.com/watch?v=3FPCvX_ELcU"
   },
 
   "vezmi_moje_srdce": {
