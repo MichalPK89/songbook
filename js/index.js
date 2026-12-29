@@ -159,7 +159,7 @@ function createSongList(paramsH, paramsD, index) {
 		for (i=0; i<paramsD.length; i++) {
 		
 		var cell = document.createElement("TD");
-		if (Array.isArray(index[song][paramsD[i]]) 
+		if (Array.isArray(index[song][paramsD[i]])) 
 	  		{var text = document.createTextNode(index[song][paramsD[i]])}
   		else
 	  		{var text = document.createTextNode(index[song][paramsD[i]])};
