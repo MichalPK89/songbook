@@ -160,7 +160,7 @@ function createSongList(paramsH, paramsD, index) {
 		
 		var cell = document.createElement("TD");
 		if (Array.isArray(index[song][paramsD[i]])) 
-	  		{var text = document.createTextNode(index[song][paramsD[i]].join(" "))}
+	  		{var text = document.createTextNode(index[song][paramsD[i]].join(", "))}
   		else
 	  		{var text = document.createTextNode(index[song][paramsD[i]])};
 		cell.appendChild(text);
