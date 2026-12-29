@@ -134,10 +134,7 @@ function createSongList(paramsH, paramsD, index) {
   for (i=0; i<paramsH.length; i++) {
   let sort = i + 1; 
   var cell = document.createElement("TH");
-  if (Array.isArray([paramsH[i]])) 
-	  {var text = document.createTextNode([paramsH[i]])}
-  else
-	  {var text = document.createTextNode([paramsH[i]])};
+  var text = document.createTextNode([paramsH[i]]);
   cell.appendChild(text);
   cell.onclick = () => sortTable(sort);
   row.appendChild(cell);
@@ -162,7 +159,10 @@ function createSongList(paramsH, paramsD, index) {
 		for (i=0; i<paramsD.length; i++) {
 		
 		var cell = document.createElement("TD");
-		var text = document.createTextNode(index[song][paramsD[i]]);
+		if (Array.isArray(index[song][paramsD[i]]) 
+	  		{var text = document.createTextNode(index[song][paramsD[i]])}
+  		else
+	  		{var text = document.createTextNode(index[song][paramsD[i]])};
 		cell.appendChild(text);
 		row.appendChild(cell);
 		}		
