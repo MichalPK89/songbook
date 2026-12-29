@@ -26,6 +26,7 @@ async function initSongPage() {
 	 
 	let more = "" 
 	more = `
+		</br>
         <a href=${songName.video} target="_blank">video</a>
 		</p></div>`
 
