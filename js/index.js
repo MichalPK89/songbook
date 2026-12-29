@@ -134,7 +134,10 @@ function createSongList(paramsH, paramsD, index) {
   for (i=0; i<paramsH.length; i++) {
   let sort = i + 1; 
   var cell = document.createElement("TH");
-  var text = document.createTextNode([paramsH[i]]);
+  if (Array.isArray([paramsH[i]])) 
+	  {var text = document.createTextNode([paramsH[i]])}
+  else
+	  {var text = document.createTextNode([paramsH[i]])};
   cell.appendChild(text);
   cell.onclick = () => sortTable(sort);
   row.appendChild(cell);
