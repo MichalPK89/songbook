@@ -117,6 +117,7 @@ function createSongList(paramsH, paramsD, index) {
   /*let list = "";*/
   var x = document.createElement("TABLE");
   x.setAttribute("id", "index");
+  x.setAttribute("class", "scrolldown");
  
   var tbody = document.createElement("tbody");
   x.appendChild(tbody);
