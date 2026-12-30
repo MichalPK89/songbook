@@ -119,9 +119,16 @@ function createSongList(paramsH, paramsD, index) {
   x.setAttribute("id", "index");
  
   var tbody = document.createElement("tbody");
-  tbody.style.overflowY="scroll";
   x.appendChild(tbody);
-  document.body.appendChild(x);
+
+	// Create scrollable container
+	var container = document.createElement("div");
+	container.style.maxHeight = "300px";
+	container.style.overflowY = "auto";
+
+	container.appendChild(x);
+	
+  document.body.appendChild(container);
     
   var row = document.createElement("TR");
   
