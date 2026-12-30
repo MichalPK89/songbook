@@ -120,6 +120,7 @@ function createSongList(paramsH, paramsD, index) {
 
   var thead = document.createElement("thead");
   var tbody = document.createElement("tbody");
+  x.appendChild(thead);
   x.appendChild(tbody);
 
 	// Create scrollable container
