@@ -125,7 +125,7 @@ function createSongList(paramsH, paramsD, index) {
 
 	// Create scrollable container
 	var container = document.createElement("div");
-	container.style.maxHeight = "350px";
+	container.style.maxHeight = screen.height;
 	container.style.overflowY = "auto";
 
 	container.appendChild(x);
