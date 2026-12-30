@@ -117,7 +117,8 @@ function createSongList(paramsH, paramsD, index) {
   /*let list = "";*/
   var x = document.createElement("TABLE");
   x.setAttribute("id", "index");
- 
+
+  var thead = document.createElement("thead");
   var tbody = document.createElement("tbody");
   x.appendChild(tbody);
 
@@ -148,10 +149,9 @@ function createSongList(paramsH, paramsD, index) {
 
   }
 
-  var thead = document.createElement("thead");
+  
   thead.appendChild(row);
   thead.style.position = "sticky";
-  x.appendChild(thead);
   
   for (song in index) {
 		
@@ -177,7 +177,7 @@ function createSongList(paramsH, paramsD, index) {
 		row.appendChild(cell);
 		}		
 		
-		x.appendChild(row);
+		tbody.appendChild(row);
       }
 
 
