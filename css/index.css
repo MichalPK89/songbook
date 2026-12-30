@@ -47,7 +47,7 @@ table.scrolldown {
             display: block;
         }
 
-        thead tr th {
+        thead TR TH {
             height: 40px;
             line-height: 40px;
         }
@@ -68,13 +68,13 @@ table.scrolldown {
             border-top: 2px solid black;
         }
 
-        tbody td,
-        thead th {
+        tbody TD,
+        thead TH {
             width: 200px;
             border-right: 2px solid black;
         }
 
-        td {
+        TD {
             text-align: center;
         }
 
