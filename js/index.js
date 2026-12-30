@@ -141,14 +141,18 @@ function createSongList(paramsH, paramsD, index) {
   for (i=0; i<paramsH.length; i++) {
   let sort = i + 1; 
   var cell = document.createElement("TH");
+  table TH.style.position = "sticky";
   var text = document.createTextNode([paramsH[i]]);
   cell.appendChild(text);
   cell.onclick = () => sortTable(sort);
   row.appendChild(cell);
 
   }
-  
-  x.appendChild(row);
+
+  var thead = document.createElement("thead");
+  thead.appendChild(row);
+  thead.style.position = "sticky";
+  x.appendChild(thead);
   
   for (song in index) {
 		
