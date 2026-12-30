@@ -31,13 +31,13 @@ th {
 }
 
 
-table  {
+table {
 
             /* Set the height of table body */
             height: 50px;
 
             /* Set vertical scroll */
-            overflow-y: auto;
+            overflow-y: scroll;
 
             /* Hide the horizontal scroll */
             overflow-x: hidden;
