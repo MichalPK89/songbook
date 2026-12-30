@@ -31,28 +31,7 @@ th {
 }
 
 
-/* scroll */
-
-TABLE.scrolldown {
-            width: 100%;
-
-            /* border-collapse: collapse; */
-            border-spacing: 0;
-            border: 2px solid black;
-        }
-
-        /* To display the block as level element */
-        TABLE.scrolldown tbody,
-        TABLE.scrolldown thead {
-            display: block;
-        }
-
-        thead TR TH {
-            height: 40px;
-            line-height: 40px;
-        }
-
-        TABLE.scrolldown tbody {
+TABLE.scrolldown tbody {
 
             /* Set the height of table body */
             height: 50px;
@@ -62,19 +41,5 @@ TABLE.scrolldown {
 
             /* Hide the horizontal scroll */
             overflow-x: hidden;
-        }
-
-        tbody {
-            border-top: 2px solid black;
-        }
-
-        tbody TD,
-        thead TH {
-            width: 200px;
-            border-right: 2px solid black;
-        }
-
-        TD {
-            text-align: left;
         }
 
