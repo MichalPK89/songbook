@@ -1,6 +1,4 @@
 
-/* original */
-
 table {
   font-family: Arial, Helvetica, sans-serif;
   border-collapse: collapse;
@@ -30,16 +28,4 @@ th {
     width: 100%;
 }
 
-
-table {
-
-            /* Set the height of table body */
-            height: 50px;
-
-            /* Set vertical scroll */
-            overflow-y: scroll;
-
-            /* Hide the horizontal scroll */
-            overflow-x: hidden;
-        }
 
