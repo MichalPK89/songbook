@@ -153,6 +153,7 @@ function createSongList(paramsH, paramsD, index) {
   
   thead.appendChild(row);
   thead.style.position = "sticky";
+  thead.style.top = "0";
   
   for (song in index) {
 		
